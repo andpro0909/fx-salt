@@ -1,4 +1,4 @@
-.github/workflows/build.yml name: Compilar FX-Salt
+name: Compilar FX-Salt
 on: [push, workflow_dispatch]
 jobs:
   build:
