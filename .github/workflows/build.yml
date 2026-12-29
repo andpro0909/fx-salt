@@ -1,4 +1,4 @@
-.github/workflows/build.ymlname: Compilar FX-Salt
+.github/workflows/build.yml name: Compilar FX-Salt
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -9,9 +9,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S VozTotal/VozTotal -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S fx-salt -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release --parallel
       - uses: actions/upload-artifact@v4
         with:
           name: VozTotal-${{ runner.os }}
-          path: build/VozTotal_artefacts/Release/VST3
+          path: build/FX-Salt_artefacts/Release/VST3
